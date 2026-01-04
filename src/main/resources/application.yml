@@ -1,0 +1,22 @@
+server:
+  port: ${METER_PORT:8082}
+
+spring:
+  datasource:
+    url: ${METER_DB_URL:jdbc:postgresql://localhost:5432/billing}
+    username: ${METER_DB_USER:postgres}
+    password: ${METER_DB_PASS:1234}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+meter:
+  core-base-url: ${CORE_SERVICE_BASE_URL:http://localhost:8081}
+  tax-rate: ${TAX_RATE:0.18}
+logging:
+  level:
+    root: INFO
+    com.billingplatform.metering: DEBUG
